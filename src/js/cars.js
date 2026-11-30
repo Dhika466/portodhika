@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
+import { t } from "./language.js";
 
 const carSpecs = [
   {
@@ -42,6 +43,24 @@ export function initCars() {
   const hero = document.querySelector(".hero");
   const loaderStatus = document.querySelector(".hero-loader");
   const selectionStatus = document.querySelector(".car-selection");
+  let loaderMessage = null;
+  let selectionMessage = null;
+  const setLoaderMessage = (key, variables = {}) => {
+    loaderMessage = { key, variables };
+    if (loaderStatus) loaderStatus.textContent = t(key, variables);
+  };
+  const setSelectionMessage = (key, variables = {}) => {
+    selectionMessage = { key, variables };
+    if (selectionStatus) selectionStatus.textContent = t(key, variables);
+  };
+  window.addEventListener("languagechange", () => {
+    if (loaderMessage && loaderStatus) {
+      loaderStatus.textContent = t(loaderMessage.key, loaderMessage.variables);
+    }
+    if (selectionMessage && selectionStatus) {
+      selectionStatus.textContent = t(selectionMessage.key, selectionMessage.variables);
+    }
+  });
   const reducedMotion =
     document.documentElement.classList.contains("motion-reduced") ||
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -70,9 +89,7 @@ export function initCars() {
       powerPreference: "low-power",
     });
   } catch (error) {
-    if (loaderStatus) {
-      loaderStatus.textContent = "BROWSER TIDAK MENDUKUNG TAMPILAN 3D MOBIL";
-    }
+    setLoaderMessage("@cars.unsupported");
     console.error("Gagal membuat renderer mobil 3D", error);
     return;
   }
@@ -126,7 +143,7 @@ export function initCars() {
 
   const manager = new THREE.LoadingManager();
   manager.onProgress = (_url, loaded, total) => {
-    if (loaderStatus) loaderStatus.textContent = `MEMUAT MOBIL 3D ${loaded}/${total}`;
+    setLoaderMessage("@cars.progress", { loaded, total });
   };
 
   const loader = new GLTFLoader(manager);
@@ -236,7 +253,7 @@ export function initCars() {
       cameraTargetZ = car.position.z;
       setCameraZoom(9);
     }
-    if (selectionStatus) selectionStatus.textContent = `${car.userData.name} / DIPILIH`;
+    setSelectionMessage("@cars.selected", { name: car.userData.name });
   }
 
   function resetCarView() {
@@ -252,7 +269,7 @@ export function initCars() {
     cameraAzimuth = 0;
     cameraElevation = window.innerWidth < 700 ? 0.28 : 0.19;
     setCameraZoom(window.innerWidth < 700 ? 15 : 21);
-    if (selectionStatus) selectionStatus.textContent = "KLIK MOBIL UNTUK DETAIL / SERET LATAR UNTUK KAMERA";
+    setSelectionMessage("@cars.help");
   }
 
   canvas.addEventListener("pointerdown", (event) => {
@@ -310,9 +327,9 @@ export function initCars() {
         hoveredCar.userData.selectionRing.visible = true;
         hoveredCar.userData.selectionRing.material.color.set(0xffaa55);
         hoveredCar.userData.selectionRing.material.opacity = 0.9;
-        if (selectionStatus) selectionStatus.textContent = `${hoveredCar.userData.name} / ARAHKAN UNTUK DETAIL`;
+        setSelectionMessage("@cars.hover", { name: hoveredCar.userData.name });
       } else if (selectionStatus) {
-        selectionStatus.textContent = "KLIK MOBIL UNTUK DETAIL / SERET LATAR UNTUK KAMERA";
+        setSelectionMessage("@cars.help");
         cars.forEach((car) => {
           car.userData.selectionRing.material.color.set(0x59aaff);
           car.userData.selectionRing.material.opacity = 0.78;
@@ -494,15 +511,18 @@ export function initCars() {
     resize();
     if (mobileQuality) requestAnimationFrame(animate);
     if (loaderStatus) {
-      loaderStatus.textContent = failedModels.length
-        ? `MOBIL TIDAK TERMUAT: ${failedModels.join(", ")}`
-        : `${cars.length} MOBIL SIAP`;
+      setLoaderMessage(
+        failedModels.length ? "@cars.failed" : "@cars.ready",
+        failedModels.length
+          ? { names: failedModels.join(", ") }
+          : { count: cars.length },
+      );
       if (!failedModels.length) {
         window.setTimeout(() => loaderStatus.classList.add("is-ready"), 1800);
       }
     }
     if (selectionStatus && cars.length === 0) {
-      selectionStatus.textContent = "MODEL MOBIL TIDAK TERSEDIA";
+      setSelectionMessage("@cars.none");
     }
   });
 }

@@ -1,0 +1,397 @@
+:root {
+  --bg: #090c12;
+  --surface: #121821;
+  --surface-raised: #19212c;
+  --line: rgba(202, 217, 235, 0.16);
+  --text: #f5f4f2;
+  --muted: #aab5c3;
+  --blue: #70b8ff;
+  --orange: #ffad70;
+}
+
+.cinematic-intro {
+  background:
+    radial-gradient(ellipse at 50% 42%, rgba(86, 169, 235, 0.18), transparent 28%),
+    radial-gradient(ellipse at 78% 24%, rgba(248, 135, 153, 0.12), transparent 30%),
+    radial-gradient(ellipse at 20% 75%, rgba(255, 180, 111, 0.09), transparent 32%),
+    linear-gradient(135deg, #080b12 0%, #0c101a 52%, #100c14 100%);
+}
+
+.cinematic-intro::after {
+  background: linear-gradient(
+    transparent 12%,
+    rgba(101, 218, 204, 0.52) 36%,
+    rgba(119, 176, 255, 0.5) 62%,
+    transparent 88%
+  );
+  box-shadow: 0 0 22px rgba(109, 191, 255, 0.26);
+}
+
+.intro-orb {
+  background: radial-gradient(
+    circle,
+    rgba(99, 210, 204, 0.16),
+    rgba(89, 134, 219, 0.08) 42%,
+    rgba(224, 120, 157, 0.04) 60%,
+    transparent 72%
+  );
+}
+
+.intro-rings span:nth-child(3) {
+  border-color: rgba(255, 178, 117, 0.34);
+  box-shadow: 0 0 24px rgba(255, 157, 118, 0.12);
+}
+
+.intro-name span {
+  background: linear-gradient(
+    180deg,
+    #fff4e2 0%,
+    #ffc98f 35%,
+    #f5a5b4 56%,
+    #b2d8ff 100%
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+}
+
+.intro-subline i,
+.intro-skip span {
+  color: #75e0ce;
+}
+
+.intro-welcome {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 18px 0 0;
+  color: #a8d7e2;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+}
+
+.intro-welcome::before,
+.intro-welcome::after {
+  width: 26px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #ffb77f);
+  content: "";
+}
+
+.intro-welcome::after {
+  transform: rotate(180deg);
+}
+
+.intro-progress-track span {
+  background: linear-gradient(90deg, #62d8c3, #79baff 42%, #ffb276 74%, #ec91b7);
+}
+
+.intro-controls button {
+  border-color: rgba(173, 205, 235, 0.26);
+  background: rgba(13, 17, 26, 0.74);
+}
+
+.site-header {
+  border-bottom-color: rgba(171, 196, 223, 0.13);
+  background: rgba(9, 12, 19, 0.78);
+}
+
+.button-primary {
+  border-color: #69d7c6;
+  background: linear-gradient(115deg, #57cdbb, #4388df 58%, #8d76d9);
+  box-shadow: 0 10px 28px rgba(67, 151, 196, 0.25);
+}
+
+.button-primary:hover {
+  background: linear-gradient(115deg, #77e1cc, #5ca3f3 58%, #a38be8);
+}
+
+.about-section {
+  --section-rgb: 91, 211, 190;
+  --section-accent: #65d9c4;
+  background:
+    radial-gradient(ellipse at 82% 18%, rgba(52, 164, 146, 0.2), transparent 34%),
+    linear-gradient(115deg, #0d1418, #0b1015 55%, #101316);
+}
+
+.career-section {
+  --section-rgb: 112, 166, 255;
+  --section-accent: #83b7ff;
+  background:
+    radial-gradient(ellipse at 14% 12%, rgba(70, 111, 210, 0.21), transparent 34%),
+    linear-gradient(115deg, #0d111a, #0b1017 55%, #10131a);
+}
+
+.portfolio-section {
+  --section-rgb: 255, 176, 111;
+  --section-accent: #ffc184;
+  background:
+    radial-gradient(ellipse at 88% 24%, rgba(212, 126, 67, 0.22), transparent 35%),
+    linear-gradient(115deg, #17120f, #101114 54%, #141110);
+}
+
+.skills-section {
+  --section-rgb: 185, 153, 255;
+  --section-accent: #c3a9ff;
+  background:
+    radial-gradient(ellipse at 78% 18%, rgba(130, 93, 204, 0.22), transparent 36%),
+    linear-gradient(115deg, #13101a, #101018 55%, #14111b);
+}
+
+.interests-section {
+  --section-rgb: 255, 132, 166;
+  --section-accent: #ff9fba;
+  background:
+    radial-gradient(ellipse at 82% 9%, rgba(208, 81, 132, 0.2), transparent 35%),
+    linear-gradient(115deg, #171016, #111016 56%, #171018);
+}
+
+.creative-section {
+  --section-rgb: 116, 199, 236;
+  --section-accent: #88d9ee;
+  background:
+    radial-gradient(ellipse at 12% 11%, rgba(67, 149, 190, 0.21), transparent 34%),
+    radial-gradient(ellipse at 88% 40%, rgba(185, 95, 173, 0.15), transparent 36%),
+    linear-gradient(115deg, #0e141b, #101018 56%, #17111a);
+}
+
+.contact-section {
+  --section-rgb: 121, 218, 158;
+  --section-accent: #8de0ad;
+  background:
+    radial-gradient(ellipse at 10% 70%, rgba(63, 168, 112, 0.22), transparent 36%),
+    linear-gradient(115deg, #0d1713, #0b1112 58%, #111511);
+}
+
+.content-section .eyebrow > span:first-child,
+.contact-section .eyebrow > span:first-child {
+  background: var(--section-accent);
+  box-shadow: 0 0 12px rgba(var(--section-rgb), 0.7);
+}
+
+.content-section.ambient-active::before,
+.contact-section.ambient-active::before {
+  animation:
+    sectionAtmosphere 30s ease-in-out infinite alternate,
+    sectionAmbientDrift 18s ease-in-out infinite alternate;
+}
+
+@keyframes sectionAmbientDrift {
+  to {
+    transform: translate3d(0, -12px, 0) scale(1.025);
+  }
+}
+
+.content-section .section-heading h2 em,
+.contact-copy h2 em,
+.academic-heading h3 em {
+  color: var(--section-accent);
+}
+
+.career-timeline::before {
+  background: linear-gradient(
+    180deg,
+    rgba(var(--section-rgb), 0.95),
+    rgba(var(--section-rgb), 0.58) 65%,
+    rgba(var(--section-rgb), 0.12)
+  );
+  box-shadow: 0 0 16px rgba(var(--section-rgb), 0.32);
+}
+
+.career-timeline-card > summary {
+  border-color: rgba(var(--section-rgb), 0.2);
+  background: linear-gradient(
+    120deg,
+    rgba(var(--section-rgb), 0.11),
+    rgba(16, 20, 29, 0.95) 58%
+  );
+}
+
+.career-timeline-card > summary:hover,
+.career-timeline-card > summary:focus-visible,
+.career-timeline-card[open] > summary {
+  border-color: rgba(var(--section-rgb), 0.58);
+  background: linear-gradient(
+    120deg,
+    rgba(var(--section-rgb), 0.2),
+    rgba(16, 20, 29, 0.98) 64%
+  );
+}
+
+.career-timeline-dot {
+  background: var(--section-accent);
+  box-shadow: 0 0 0 1px rgba(var(--section-rgb), 0.8), 0 0 16px rgba(var(--section-rgb), 0.68);
+}
+
+.career-card-icon {
+  border-color: rgba(var(--section-rgb), 0.35);
+  background: linear-gradient(145deg, rgba(var(--section-rgb), 0.2), rgba(17, 22, 32, 0.82));
+  color: var(--section-accent);
+}
+
+.career-card-status,
+.career-card-chevron,
+.career-card-details li::marker {
+  color: var(--section-accent);
+}
+
+.career-card-details {
+  border-color: rgba(var(--section-rgb), 0.4);
+  background: linear-gradient(120deg, rgba(var(--section-rgb), 0.1), rgba(11, 15, 22, 0.98) 62%);
+}
+
+.project-card {
+  border-color: rgba(var(--section-rgb), 0.22);
+  background: linear-gradient(155deg, rgba(var(--section-rgb), 0.13), rgba(17, 19, 24, 0.96) 46%);
+}
+
+.project-card:hover {
+  border-color: rgba(var(--section-rgb), 0.62);
+  box-shadow: 0 24px 55px rgba(var(--section-rgb), 0.1);
+}
+
+.project-card h3 i,
+.text-link span,
+.academic-index,
+.explore-link span {
+  color: var(--section-accent);
+}
+
+.project-tags span,
+.academic-card div span {
+  border: 1px solid rgba(var(--section-rgb), 0.25);
+  border-radius: 999px;
+  background: rgba(var(--section-rgb), 0.08);
+  color: #d3d9e3;
+}
+
+.skills-grid div {
+  transition: transform 220ms ease, border-color 220ms ease, background 220ms ease;
+  border-color: rgba(var(--section-rgb), 0.22);
+  background: linear-gradient(145deg, rgba(var(--section-rgb), 0.12), rgba(17, 18, 27, 0.7));
+}
+
+.skills-grid div:hover {
+  transform: translateY(-5px);
+  border-color: rgba(var(--section-rgb), 0.58);
+  background: linear-gradient(145deg, rgba(var(--section-rgb), 0.2), rgba(17, 18, 27, 0.78));
+}
+
+.skills-grid small,
+.development-grid strong,
+.academic-card .academic-index {
+  color: var(--section-accent);
+}
+
+.academic-card {
+  transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+  border-color: rgba(var(--section-rgb), 0.24);
+  background:
+    radial-gradient(ellipse at 100% 0, rgba(var(--section-rgb), 0.19), transparent 52%),
+    linear-gradient(145deg, rgba(28, 22, 37, 0.92), rgba(13, 13, 21, 0.98));
+}
+
+.academic-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(var(--section-rgb), 0.55);
+  box-shadow: 0 18px 34px rgba(var(--section-rgb), 0.1);
+}
+
+.interest-card {
+  border-color: rgba(var(--section-rgb), 0.25);
+  background:
+    radial-gradient(circle at 100% 0, rgba(var(--section-rgb), 0.2), transparent 52%),
+    linear-gradient(145deg, rgba(28, 18, 27, 0.94), rgba(14, 13, 20, 0.98));
+}
+
+.interest-card:hover {
+  border-color: rgba(var(--section-rgb), 0.62);
+}
+
+.interest-card > span,
+.interest-card small,
+.creative-subheading > span,
+.music-references > div > span,
+.explore-link {
+  color: var(--section-accent);
+}
+
+.artist-card {
+  border-color: rgba(var(--section-rgb), 0.3);
+}
+
+.creative-project-card {
+  border-color: rgba(var(--section-rgb), 0.28);
+  background:
+    radial-gradient(circle at 100% 0, rgba(var(--section-rgb), 0.18), transparent 50%),
+    linear-gradient(145deg, rgba(17, 23, 31, 0.94), rgba(12, 12, 19, 0.98));
+}
+
+.creative-project-card:hover {
+  border-color: rgba(var(--section-rgb), 0.64);
+  box-shadow: 0 16px 34px rgba(var(--section-rgb), 0.1);
+}
+
+.creative-project-card > span {
+  color: var(--section-accent);
+}
+
+.contact-list > div {
+  transition: transform 220ms ease, background-color 220ms ease;
+}
+
+.contact-list > div:hover {
+  transform: translateX(5px);
+  background: rgba(var(--section-rgb), 0.07);
+}
+
+.artist-card::before {
+  border-color: rgba(var(--section-rgb), 0.34);
+  box-shadow: 0 0 45px rgba(var(--section-rgb), 0.2), inset 0 0 25px rgba(var(--section-rgb), 0.14);
+}
+
+.contact-list > div > span,
+.contact-list small {
+  color: rgba(184, 221, 193, 0.74);
+}
+
+.contact-list b a:hover {
+  color: var(--section-accent);
+}
+
+.site-footer {
+  background:
+    radial-gradient(ellipse at 50% 0, rgba(77, 123, 173, 0.13), transparent 60%),
+    #080a0f;
+}
+
+.project-dialog {
+  border-color: rgba(185, 153, 255, 0.35);
+  background:
+    radial-gradient(ellipse at 92% 4%, rgba(139, 102, 213, 0.2), transparent 36%),
+    radial-gradient(ellipse at 5% 95%, rgba(76, 158, 193, 0.12), transparent 38%),
+    #11141c;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .content-section.ambient-active::before,
+  .contact-section.ambient-active::before {
+    animation: none;
+    transform: none;
+  }
+}
+
+@media (max-width: 680px) {
+  .intro-welcome {
+    gap: 8px;
+    margin-top: 15px;
+    font-size: 8px;
+    letter-spacing: 0.16em;
+  }
+
+  .intro-welcome::before,
+  .intro-welcome::after {
+    width: 18px;
+  }
+}

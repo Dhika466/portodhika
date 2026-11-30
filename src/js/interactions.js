@@ -1,55 +1,12 @@
-const projects = {
-  arsika: {
-    number: "01",
-    title: "ARSIKA V2 DIGITAL LIBRARY",
-    category: "SISTEM MANAJEMEN PERPUSTAKAAN",
-    description:
-      "Bagaimana membuat alur perpustakaan lebih tertata? ARSIKA V2 menyatukan pengelolaan akun dan buku dengan proses peminjaman, pengembalian, pemeriksaan kondisi, hingga pencatatan denda.",
-    purpose:
-      "Mendukung pengelolaan akun, koleksi buku, peminjaman, dan pengembalian dalam satu perpustakaan digital.",
-    features: [
-      "Katalog koleksi dan informasi ketersediaan buku",
-      "Hak akses untuk admin, petugas, dan pengguna",
-      "Pengajuan serta persetujuan transaksi peminjaman",
-      "Kode transaksi dan alur pengajuan pengembalian",
-      "Pemeriksaan kondisi buku serta pencatatan denda",
-    ],
-  },
-  teksika: {
-    number: "02",
-    title: "TEKSIKA TUKANG",
-    category: "PLATFORM LAYANAN RUMAH",
-    description:
-      "Mencari jasa tukang seharusnya mudah dipahami. TEKSIKA TUKANG dirancang untuk menghubungkan pengajuan layanan, pengelolaan permintaan, informasi lokasi penyedia jasa, dan penilaian pengguna.",
-    purpose:
-      "Membantu pengguna mengajukan layanan dan pengelola menangani permintaan serta informasi penyedia jasa.",
-    features: [
-      "Pengajuan kebutuhan layanan perbaikan rumah",
-      "Pengelolaan permintaan dan data penyedia jasa",
-      "Informasi lokasi penyedia jasa melalui peta",
-      "Perhitungan jarak dari titik pusat pengelola",
-      "Penilaian pengguna sebagai umpan balik layanan",
-    ],
-  },
-  monitoring: {
-    number: "03",
-    title: "APLIKASI MONITORING GURU",
-    category: "TEKNOLOGI PENDIDIKAN / SISTEM PEMANTAUAN",
-    description:
-      "Jadwal, kehadiran, dan keterlambatan lebih mudah ditinjau saat informasinya tersusun. Konsep aplikasi ini menyajikannya dalam dashboard; angka pada preview hanyalah data demonstrasi.",
-    purpose:
-      "Menyajikan data guru, jadwal, kehadiran, dan rekapitulasi kedisiplinan dalam sebuah sistem monitoring.",
-    features: [
-      "Pengelolaan data guru dan jadwal",
-      "Pencatatan waktu kedatangan",
-      "Ringkasan status tepat waktu dan keterlambatan",
-      "Dashboard dan rekap kehadiran",
-      "Informasi yang membantu proses evaluasi",
-    ],
-  },
+import { getProjectCopy } from "./language.js";
+
+const projectNumbers = {
+  arsika: "01",
+  teksika: "02",
+  monitoring: "03",
 };
 
-export function initPortfolioInteractions() {
+export function initPortfolioInteractions({ t }) {
   const menuToggle = document.querySelector(".menu-toggle");
   const navigation = document.querySelector(".main-nav");
   const dialog = document.querySelector(".project-dialog");
@@ -118,7 +75,7 @@ export function initPortfolioInteractions() {
   menuToggle?.addEventListener("click", () => {
     const open = menuToggle.getAttribute("aria-expanded") === "true";
     menuToggle.setAttribute("aria-expanded", String(!open));
-    menuToggle.setAttribute("aria-label", open ? "Buka navigasi" : "Tutup navigasi");
+    menuToggle.setAttribute("aria-label", t(open ? "Buka navigasi" : "Tutup navigasi"));
     navigation.classList.toggle("is-open", !open);
   });
 
@@ -126,24 +83,28 @@ export function initPortfolioInteractions() {
     link.addEventListener("click", () => {
       navigation.classList.remove("is-open");
       menuToggle?.setAttribute("aria-expanded", "false");
-      menuToggle?.setAttribute("aria-label", "Buka navigasi");
+      menuToggle?.setAttribute("aria-label", t("Buka navigasi"));
     });
   });
 
   document.querySelectorAll("[data-project]").forEach((button) => {
     button.addEventListener("click", () => {
-      const project = projects[button.dataset.project];
-      if (!project || !dialog) return;
+      if (!dialog) return;
+      const project = getProjectCopy(button.dataset.project);
+      const projectNumber = projectNumbers[button.dataset.project];
+      if (!projectNumber) {
+        throw new Error(`Missing project number: ${button.dataset.project}`);
+      }
 
-      dialog.querySelector("[data-dialog-number]").textContent = project.number;
+      dialog.querySelector("[data-dialog-number]").textContent = projectNumber;
       dialog.querySelector("#dialog-title").textContent = project.title;
       dialog.querySelector(".dialog-category").textContent = project.category;
       dialog.querySelector(".dialog-description").textContent = project.description;
       dialog.querySelector("[data-dialog-purpose]").textContent = project.purpose;
       dialog.querySelector("[data-dialog-context]").textContent =
-        "Status proyek: selesai. Rincian kontribusi spesifik belum dicantumkan.";
+        t("@dialog.projectStatus");
       dialog.querySelector("[data-dialog-result]").textContent =
-        `${project.features.length} area fitur tercatat. Angka hasil uji belum tersedia.`;
+        t("@dialog.projectResult", { count: project.features.length });
       const sourcePreview = document.querySelector(
         `[data-project-card="${button.dataset.project}"] .project-preview`,
       );
@@ -166,7 +127,7 @@ export function initPortfolioInteractions() {
         }),
       );
       dialog.querySelector(".dialog-tech p").textContent =
-        "Stack teknologi belum dikonfirmasi.";
+        t("@dialog.techUnknown");
       dialog.showModal();
     });
   });

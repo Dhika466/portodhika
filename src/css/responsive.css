@@ -7,6 +7,10 @@
     padding: 0 24px;
   }
 
+  .main-nav {
+    gap: clamp(12px, 2vw, 20px);
+  }
+
   .hero-copy {
     left: 24px;
     width: 56vw;
@@ -156,6 +160,11 @@
     font-size: 9px;
   }
 
+  .language-switch {
+    align-self: flex-start;
+    margin: 8px 8px 5px;
+  }
+
   .main-nav a::after {
     right: auto;
     bottom: 5px;
@@ -218,6 +227,16 @@
     right: 20px;
     width: 112px;
     padding: 5px;
+  }
+
+  .garage-slogan {
+    top: 34%;
+    right: 8%;
+    left: auto;
+    padding-left: 10px;
+    font-size: clamp(16px, 5vw, 24px);
+    opacity: 0.38;
+    animation: none;
   }
 
   .hero-photo-caption {
@@ -494,20 +513,6 @@
   .career-card-details {
     padding: 0 16px 18px 74px;
     font-size: 11px;
-  }
-
-  .career-evidence {
-    margin-top: 54px;
-    padding-left: 0;
-  }
-
-  .career-evidence-grid {
-    grid-template-columns: 1fr;
-    gap: 14px;
-  }
-
-  .career-evidence-image {
-    height: 230px;
   }
 
   .project-grid {

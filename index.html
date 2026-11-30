@@ -74,12 +74,27 @@
         </div>
       </div>
       <div class="intro-index" aria-hidden="true"><span>PORTFOLIO</span><b>2026</b></div>
+      <div class="intro-light-sweep" aria-hidden="true"></div>
+      <div class="intro-car-pass" aria-hidden="true">
+        <svg viewBox="0 0 250 100">
+          <path class="pass-car-shadow" d="M28 73h194l-24 13H52Z" />
+          <path class="pass-car-body" d="m22 63 9-16 35-9 24-23q8-7 19-7h38q14 0 24 11l17 19 29 5 15 13 3 10-10 5H30Z" />
+          <path class="pass-car-window" d="m98 39 19-21q2-2 9-2h18q9 0 15 7l12 16Z" />
+          <path class="pass-car-highlight" d="m33 48 30-7m120 1 32 7" />
+          <path class="pass-car-light" d="m213 59 12 4-2 5-13-3Z" />
+          <circle class="pass-car-wheel" cx="70" cy="67" r="13" />
+          <circle class="pass-car-wheel-core" cx="70" cy="67" r="5" />
+          <circle class="pass-car-wheel" cx="185" cy="67" r="13" />
+          <circle class="pass-car-wheel-core" cx="185" cy="67" r="5" />
+        </svg>
+      </div>
       <div class="intro-copy">
         <p class="intro-kicker">PERSONAL PORTFOLIO</p>
         <h2 class="intro-name" aria-label="Andhika">
           <span>ANDHIKA</span>
         </h2>
         <p class="intro-subline">CHANDRA KUSUMA <i>/</i> 2026</p>
+        <p class="intro-welcome">SENANG BERTEMU DENGANMU</p>
       </div>
       <div class="intro-progress" aria-label="Proses pemuatan">
         <div class="intro-progress-meta">
@@ -108,19 +123,24 @@
       </button>
       <nav class="main-nav" id="main-nav" aria-label="Navigasi utama">
         <a href="#home" class="active">BERANDA</a>
-        <a href="#about">TENTANG SAYA</a>
+        <a href="#about">TENTANG</a>
         <a href="#career">PERJALANAN</a>
         <a href="#portfolio">PROYEK</a>
-        <a href="#skills">KEAHLIAN</a>
-        <a href="#interests">MINAT</a>
-        <a href="#creative">KREATIF</a>
         <a href="#contact">KONTAK</a>
+        <div class="language-switch" data-language-switch role="group" aria-label="Pilih bahasa situs">
+          <button type="button" data-language-choice="id" aria-pressed="true" aria-label="Gunakan Bahasa Indonesia">ID</button>
+          <button type="button" data-language-choice="en" aria-pressed="false" aria-label="Use English">EN</button>
+        </div>
       </nav>
     </header>
 
     <main>
       <section class="hero" id="home" aria-labelledby="hero-title">
         <div class="car-scene" aria-hidden="true">
+          <div class="garage-slogan">
+            <span>TERUS BELAJAR.</span>
+            <strong>TERUS MEMBANGUN.</strong>
+          </div>
           <canvas id="cars-canvas"></canvas>
         </div>
         <div class="hero-ambient" aria-hidden="true"></div>
@@ -466,57 +486,6 @@
             </details>
           </div>
 
-          <div class="career-evidence">
-            <div class="career-evidence-heading reveal">
-              <p class="eyebrow"><span></span> BUKTI PERJALANAN</p>
-              <h3>PROSES YANG <em>MEMBENTUK SAYA.</em></h3>
-            </div>
-            <div class="career-evidence-grid">
-              <article class="career-evidence-card reveal">
-                <a
-                  class="career-evidence-image"
-                  href="/assets/images/tahfidz-graduation.jpg"
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label="Buka foto wisuda Tahfidz ukuran penuh"
-                >
-                  <img
-                    src="/assets/images/tahfidz-graduation.jpg"
-                    alt="Momen wisuda Tahfidz Andhika pada tahun pelajaran 2023/2024"
-                    loading="lazy"
-                  />
-                  <span>01 / MOMEN PENCAPAIAN</span>
-                </a>
-                <div class="career-evidence-copy">
-                  <span>TAHUN PELAJARAN 2023/2024</span>
-                  <h4>Wisuda Tahfidz</h4>
-                  <p>Momen ini menjadi pengingat bahwa ketekunan dan konsistensi adalah bagian penting dari setiap proses belajar.</p>
-                </div>
-              </article>
-              <article class="career-evidence-card reveal">
-                <a
-                  class="career-evidence-image career-certificate-image"
-                  href="/assets/images/arabic-course-certificate.jpg"
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label="Buka sertifikat kursus Bahasa Arab ukuran penuh"
-                >
-                  <img
-                    src="/assets/images/arabic-course-certificate.jpg"
-                    alt="Sertifikat kursus Bahasa Arab intensif selama enam hari pada September 2021"
-                    loading="lazy"
-                  />
-                  <span>02 / SERTIFIKASI</span>
-                </a>
-                <div class="career-evidence-copy">
-                  <span>6–11 SEPTEMBER 2021</span>
-                  <h4>Kursus Bahasa Arab</h4>
-                  <p>Enam hari belajar intensif Bahasa Arab menjadi salah satu pengalaman saya belajar di luar kelas.</p>
-                </div>
-              </article>
-            </div>
-          </div>
-
           <div class="academic-focus">
             <div class="academic-heading reveal">
               <p class="eyebrow"><span></span> LOGIKA &amp; BAHASA / FONDASI BELAJAR</p>
@@ -727,7 +696,7 @@
             <ul>
               <li>About You <span>— The 1975</span></li>
               <li>Treat You Better <span>— Shawn Mendes</span></li>
-              <li>What About Me <span>— Alex Crichton</span></li>
+              <li>Merry Christmas, I Miss You <span>— Alex Crichton</span></li>
             </ul>
           </div>
           <a class="section-next reveal" href="#contact">
@@ -753,7 +722,6 @@
             <div><span>LINKEDIN</span><b><a href="https://www.linkedin.com/in/andhika-chandra-kusuma-5b02a0393" target="_blank" rel="noreferrer">Profil LinkedIn</a></b><small>PROFIL PROFESIONAL</small></div>
             <div><span>INSTAGRAM</span><b><a href="https://instagram.com/dhi_kzz" target="_blank" rel="noreferrer">@dhi_kzz</a></b><small>MEDIA SOSIAL</small></div>
             <div><span>TIKTOK</span><b><a href="https://www.tiktok.com/@lookingforwhatexactly" target="_blank" rel="noreferrer">@lookingforwhatexactly</a></b><small>MEDIA SOSIAL</small></div>
-            <div><span>CV</span><b><a href="/assets/documents/cv-andhika-chandra-kusuma.pdf" download>Unduh CV (PDF)</a></b><small>RINGKASAN PROFIL &amp; PENGALAMAN</small></div>
             <div><span>LOKASI</span><b>Bogor, Indonesia</b><small>TERBUKA UNTUK DISKUSI &amp; KOLABORASI</small></div>
           </div>
         </div>

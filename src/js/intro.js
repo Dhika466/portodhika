@@ -1,3 +1,5 @@
+import { t } from "./language.js";
+
 export function initCinematicIntro(gsap) {
   const intro = document.querySelector(".cinematic-intro");
   if (!intro) return null;
@@ -17,34 +19,37 @@ export function initCinematicIntro(gsap) {
   }
 
   let closing = false;
+  let finished = false;
   const startedAt = Date.now();
 
   const percent = intro.querySelector("[data-intro-percent]");
   const bar = intro.querySelector("[data-intro-bar]");
   const status = intro.querySelector("[data-intro-status]");
+  let ready = false;
+
+  window.addEventListener("languagechange", () => {
+    if (ready) status.textContent = t("@intro.ready");
+  });
 
   document.body.classList.add("intro-active");
 
+  const finishIntro = () => {
+    if (finished) return;
+    finished = true;
+    intro.remove();
+    document.body.classList.remove("intro-active");
+    window.dispatchEvent(new Event("cinematic-intro:complete"));
+  };
+
   const setProgress = (value) => {
     const target = Math.max(0, Math.min(100, value));
-    gsap.to(bar, {
-      width: `${target}%`,
-      duration: 0.45,
-      ease: "power2.out",
-    });
-    gsap.to(
-      { value: Number(percent.textContent.replace("%", "")) || 0 },
-      {
-        value: target,
-        duration: 0.45,
-        onUpdate() {
-          percent.textContent = `${Math.round(this.targets()[0].value)}%`;
-        },
-        ease: "power2.out",
-      },
-    );
+    bar.style.width = `${target}%`;
+    percent.textContent = `${target}%`;
 
-    if (target >= 100) status.textContent = "SYSTEM READY";
+    if (target >= 100) {
+      ready = true;
+      status.textContent = t("@intro.ready");
+    }
   };
 
   const closeIntro = (force = false) => {
@@ -52,10 +57,7 @@ export function initCinematicIntro(gsap) {
       closing = true;
       sessionStorage.setItem("andhika-cinematic-intro", "true");
       gsap.timeline({
-        onComplete() {
-          intro.remove();
-          document.body.classList.remove("intro-active");
-        },
+        onComplete: finishIntro,
       })
         .to(intro.querySelector(".intro-copy"), {
           opacity: 0,
@@ -67,6 +69,7 @@ export function initCinematicIntro(gsap) {
           duration: 0.62,
           ease: "power4.inOut",
         }, "-=0.1");
+      window.setTimeout(finishIntro, 1000);
       return;
     }
     const remaining = 4600 - (Date.now() - startedAt);
@@ -80,10 +83,7 @@ export function initCinematicIntro(gsap) {
 
     gsap
       .timeline({
-        onComplete() {
-          intro.remove();
-          document.body.classList.remove("intro-active");
-        },
+        onComplete: finishIntro,
       })
       .to(intro.querySelector(".intro-copy"), {
         opacity: 0,
@@ -97,6 +97,7 @@ export function initCinematicIntro(gsap) {
         duration: 0.9,
         ease: "power4.inOut",
       }, "-=0.15");
+    window.setTimeout(finishIntro, 1400);
   };
 
   intro.querySelector("[data-intro-skip]").addEventListener("click", () => closeIntro(true));
@@ -129,6 +130,12 @@ export function initCinematicIntro(gsap) {
       letterSpacing: "0.5em",
       duration: 0.65,
     }, "-=0.5")
+    .from(".intro-welcome", {
+      opacity: 0,
+      y: 8,
+      duration: 0.5,
+      ease: "power2.out",
+    }, "-=0.28")
     .from(".intro-progress, .intro-controls", {
       opacity: 0,
       y: 10,
@@ -158,6 +165,32 @@ export function initCinematicIntro(gsap) {
       x: -12,
       duration: 0.55,
     }, "-=2.7");
+  timeline
+    .fromTo(
+      ".intro-car-art",
+      { x: -52, y: 18, scale: 0.94, autoAlpha: 0 },
+      {
+        x: 0,
+        y: 0,
+        scale: 1,
+        autoAlpha: 1,
+        duration: 1.3,
+        ease: "power3.out",
+      },
+      "-=2.4",
+    )
+    .fromTo(
+      ".intro-light-sweep",
+      { x: "-18vw", autoAlpha: 0 },
+      {
+        x: "118vw",
+        autoAlpha: 0.8,
+        duration: 1.15,
+        ease: "power2.inOut",
+      },
+      "-=1.15",
+    )
+    .to(".intro-light-sweep", { autoAlpha: 0, duration: 0.3 }, "-=0.2");
 
   setProgress(18);
   window.setTimeout(() => setProgress(56), 900);
@@ -166,5 +199,5 @@ export function initCinematicIntro(gsap) {
 
   window.setTimeout(() => {
     if (!closing) closeIntro();
-  }, 12000);
+  }, 6000);
 }

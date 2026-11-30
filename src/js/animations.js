@@ -10,35 +10,117 @@ export function initScrollAnimations(gsap, ScrollTrigger) {
     return;
   }
 
-  gsap.from(".hero-copy > *", {
-    y: 20,
-    autoAlpha: 0,
-    duration: 0.75,
-    stagger: 0.09,
-    ease: "power3.out",
-    delay: 0.15,
-    clearProps: "transform,opacity,visibility",
-  });
+  const animateHero = () => {
+    gsap
+      .timeline()
+      .fromTo(
+        ".car-scene",
+        { autoAlpha: 0.65, scale: 1.06 },
+        {
+          autoAlpha: 1,
+          scale: 1,
+          duration: 1.2,
+          ease: "power2.out",
+          clearProps: "transform,opacity,visibility",
+        },
+      )
+      .fromTo(
+        ".hero-copy > *",
+        { y: 24, autoAlpha: 0, filter: "blur(5px)" },
+        {
+          y: 0,
+          autoAlpha: 1,
+          filter: "blur(0px)",
+          duration: 0.8,
+          stagger: 0.1,
+          ease: "power3.out",
+          clearProps: "transform,opacity,visibility,filter",
+        },
+        "-=0.75",
+      )
+      .fromTo(
+        ".hero-photo-card",
+        {
+          x: 36,
+          y: 18,
+          rotationY: -22,
+          rotationX: 8,
+          transformPerspective: 900,
+          autoAlpha: 0,
+          scale: 0.84,
+        },
+        {
+          x: 0,
+          y: 0,
+          rotationY: 0,
+          rotationX: 0,
+          autoAlpha: 1,
+          scale: 1,
+          duration: 1.2,
+          ease: "back.out(1.6)",
+          clearProps: "transform,opacity,visibility",
+        },
+        "-=0.55",
+      )
+      .fromTo(
+        ".hero-hud",
+        { x: 22, autoAlpha: 0 },
+        {
+          x: 0,
+          autoAlpha: 1,
+          duration: 0.7,
+          ease: "power3.out",
+          clearProps: "transform,opacity,visibility",
+        },
+        "-=0.65",
+      )
+      .fromTo(
+        ".hero-principle, .hero-bottom",
+        { y: 14, autoAlpha: 0 },
+        {
+          y: 0,
+          autoAlpha: 1,
+          duration: 0.65,
+          stagger: 0.1,
+          ease: "power2.out",
+          clearProps: "transform,opacity,visibility",
+        },
+        "-=0.4",
+      );
+  };
+
+  if (document.body.classList.contains("intro-active")) {
+    window.addEventListener("cinematic-intro:complete", animateHero, { once: true });
+  } else {
+    animateHero();
+  }
 
   const staggeredSelector =
-    ".career-timeline-card, .career-evidence-card, .academic-card, " +
-    ".project-card, .interest-card, .artist-card, .creative-project-card";
+    ".career-timeline-card, .academic-card, " +
+    ".project-card, .interest-card, .artist-card, .creative-project-card, " +
+    ".skills-grid > div, .contact-list > div";
   const staggeredCards = gsap.utils.toArray(staggeredSelector);
   const groupedCards = new Set(staggeredCards);
 
   gsap.utils
     .toArray(".reveal")
-    .filter((element) => !groupedCards.has(element))
+    .filter(
+      (element) =>
+        !groupedCards.has(element) &&
+        !element.matches(".skills-grid, .contact-list"),
+    )
     .forEach((element) => {
       gsap.fromTo(
         element,
-        { y: 28, autoAlpha: 0 },
+        { y: 30, scale: 0.975, autoAlpha: 0, filter: "blur(4px)" },
         {
           y: 0,
+          scale: 1,
           autoAlpha: 1,
-          duration: 0.7,
-          ease: "power2.out",
-          clearProps: "transform,opacity,visibility",
+          filter: "blur(0px)",
+          duration: 0.82,
+          ease: "power3.out",
+          clearProps: "transform,opacity,visibility,filter",
           scrollTrigger: {
             trigger: element,
             start: "top 88%",
@@ -48,18 +130,68 @@ export function initScrollAnimations(gsap, ScrollTrigger) {
       );
     });
 
+  gsap
+    .timeline({
+      scrollTrigger: {
+        trigger: ".portrait-frame",
+        start: "top 82%",
+        once: true,
+      },
+    })
+    .fromTo(
+      ".id-card-photo",
+      { clipPath: "inset(0 0 100% 0)" },
+      {
+        clipPath: "inset(0 0 0 0)",
+        duration: 0.9,
+        ease: "power3.out",
+      },
+    )
+    .fromTo(
+      ".id-card-header > *, .id-card-details > *",
+      { y: 10, autoAlpha: 0 },
+      {
+        y: 0,
+        autoAlpha: 1,
+        duration: 0.55,
+        stagger: 0.08,
+        ease: "power2.out",
+        clearProps: "transform,opacity,visibility",
+      },
+      "-=0.4",
+    );
+
+  gsap.fromTo(
+    ".about-facts > div",
+    { y: 16, autoAlpha: 0 },
+    {
+      y: 0,
+      autoAlpha: 1,
+      duration: 0.6,
+      stagger: 0.1,
+      ease: "power2.out",
+      clearProps: "transform,opacity,visibility",
+      scrollTrigger: {
+        trigger: ".about-facts",
+        start: "top 88%",
+        once: true,
+      },
+    },
+  );
+
   if (staggeredCards.length) {
-    gsap.set(staggeredCards, { y: 24, autoAlpha: 0 });
+    gsap.set(staggeredCards, { y: 28, scale: 0.96, autoAlpha: 0 });
     ScrollTrigger.batch(staggeredCards, {
       start: "top 88%",
       once: true,
       onEnter: (elements) => {
         gsap.to(elements, {
           y: 0,
+          scale: 1,
           autoAlpha: 1,
-          duration: 0.65,
+          duration: 0.78,
           stagger: 0.09,
-          ease: "power2.out",
+          ease: "back.out(1.25)",
           clearProps: "transform,opacity,visibility",
         });
       },
